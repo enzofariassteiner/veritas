@@ -1,0 +1,432 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Véritas · O porquê de cada forma</title>
+<!-- Modelo: gerar_v2.py preenche as fontes (SIL OFL 1.1) e a geometria e grava experiencia.html. -->
+<style>
+/*FONTES*/
+:root{--noite:#0B0A14;--lua:#F4F3FB;--ultra:#4B36E8;--violeta:#8572FF;--lilas:#CBC3FF;--painel:#15132A;--fio:rgba(133,114,255,.35)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--noite);color:var(--lua);font-family:Sora,sans-serif;line-height:1.6}
+.barra{position:fixed;inset:0 0 auto;z-index:5;display:flex;justify-content:space-between;padding:12px max(20px,4vw);font:600 11px Plex,monospace;letter-spacing:.14em;text-transform:uppercase;background:var(--noite);border-bottom:1px solid var(--fio);color:var(--lua)}
+section{min-height:100vh;display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:56px;align-items:center;padding:88px max(20px,5vw) 56px}
+section.claro{background:var(--lua);color:var(--noite)}
+section.inteiro{grid-template-columns:minmax(0,1fr);gap:28px;align-content:center}
+@media (max-width:900px){section{grid-template-columns:minmax(0,1fr);gap:28px}}
+.palco{background:var(--painel);border-radius:20px;padding:24px;min-width:0}
+.claro .palco{background:#fff}
+svg{display:block;width:100%;height:auto;max-height:66vh}
+.rot{font:600 12px Plex,monospace;letter-spacing:.16em;text-transform:uppercase;color:var(--violeta);margin-bottom:12px}
+.claro .rot{color:var(--ultra)}
+h1{font-size:clamp(34px,4.8vw,68px);line-height:1.08;font-weight:700;margin-bottom:18px}
+h2{font-size:clamp(26px,2.8vw,38px);line-height:1.2;font-weight:600;margin-bottom:20px}
+p{font-size:17px;margin-bottom:14px}
+.nota{font:400 12px/1.7 Plex,monospace;opacity:.75}
+button{font:600 13px Sora,sans-serif;border:1px solid var(--fio);background:transparent;color:inherit;border-radius:99px;padding:10px 18px;cursor:pointer}
+button[aria-pressed="true"],button.forte{background:var(--ultra);border-color:var(--ultra);color:#fff}
+.botoes{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+:focus-visible{outline:2px solid var(--violeta);outline-offset:3px}
+.medidor{height:8px;border-radius:8px;background:rgba(133,114,255,.2);overflow:hidden;margin:14px 0 6px}
+.medidor i{display:block;height:100%;width:0;background:var(--violeta)}
+.grande{font-size:34px;font-weight:700;line-height:1.2}
+input[type=range]{width:100%;accent-color:var(--violeta)}
+#objeto svg{cursor:grab;touch-action:none}
+#objeto svg:active{cursor:grabbing}
+.espectro{height:84px;border-radius:12px;position:relative;background:linear-gradient(90deg,#6A00D4 0,#4B36E8 8%,#1F5BFF 19%,#00B7E8 30%,#1FC45A 41%,#E8E337 54%,#FF9A1F 62%,#F0332A 76%,#8A0000)}
+.espectro b{position:absolute;left:0;width:14.9%;top:-10px;bottom:-10px;border:3px solid #fff;border-radius:14px}
+.linha{display:flex;justify-content:space-between;margin-top:14px}
+.tons{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:30px}
+.tons i{display:block;height:56px;border-radius:10px;margin-bottom:8px}
+.mundo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:28px}
+@media (max-width:900px){.mundo{grid-template-columns:minmax(0,1fr)}}
+.cartao{perspective:1100px;width:100%;max-width:440px;aspect-ratio:9/5;cursor:pointer;margin:0 auto}
+.cartao div.g{position:relative;width:100%;height:100%;transition:transform .7s;transform-style:preserve-3d}
+.cartao.virado div.g{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;border-radius:14px;backface-visibility:hidden;display:flex;align-items:center;justify-content:center;padding:18px;border:1px solid var(--fio);background:var(--noite)}
+.face svg{height:100%;width:100%}
+.face.verso{transform:rotateY(180deg);background:var(--lua);color:var(--noite)}
+.tres{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.tres .palco{padding:12px}
+table{border-collapse:collapse;width:100%;max-width:980px;margin:0 auto}
+td{padding:12px 16px 12px 0;border-top:1px solid var(--fio);vertical-align:top}
+td:first-child{font-weight:600;width:34%}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.cartao div.g{transition:none}}
+</style>
+</head>
+<body>
+<div class="barra"><span>véritas</span><span id="conta">Abertura</span></div>
+
+<section id="abertura" data-nome="Abertura">
+  <div class="palco"><svg role="img" aria-label="O objeto gira até formar o V, e a peça pousa no e de Véritas"></svg></div>
+  <div>
+    <p class="rot">A marca, e o porquê de cada forma</p>
+    <h1>O impossível é uma questão de ângulo.</h1>
+    <p>Três vigas retas, um corte e um ponto de vista.</p>
+    <div class="botoes"><button class="forte" data-ir="nome">Começar</button><button id="repetir">Ver de novo</button></div>
+  </div>
+</section>
+
+<section id="nome" data-nome="1 de 10 · O nome">
+  <div class="palco"><svg viewBox="-20 0 630 230" role="img" aria-label="O acento cai sobre o e de Veritas"></svg>
+    <p class="nota" id="nome-legenda" style="margin:12px 0 0">Sem o acento: uma entre muitas.</p></div>
+  <div>
+    <p class="rot">1 · O nome</p>
+    <h2>Tudo começa no acento.</h2>
+    <p>Véritas quer dizer verdade, em latim. Muitas empresas usam essa palavra, como a Bureau Veritas, fundada em 1828, e a Veritas Technologies.</p>
+    <p>O que separa a de vocês é um traço. Por isso o acento é o centro da marca, e ele precisa de um motivo para existir.</p>
+    <div class="botoes"><button id="nome-repetir">Ver de novo</button></div>
+  </div>
+</section>
+
+<section id="pergunta" class="claro" data-nome="2 de 10 · A pergunta">
+  <div class="palco"><svg role="img" aria-label="O triângulo desenhado, em linhas tracejadas, com um ponto de interrogação"></svg></div>
+  <div>
+    <p class="rot">2 · A pergunta</p>
+    <h2>Uma empresa chamada Verdade pode usar uma ilusão?</h2>
+    <p>A primeira proposta desenhava um triângulo de Penrose. Oscar Reutersvärd desenhou essa figura pela primeira vez em 1934.</p>
+    <p>Ela tem dois problemas. É uma figura conhecida, que pode ser difícil de registrar sozinha. E o desenho engana o olho.</p>
+    <p><b>Então a pergunta mudou: dá para o impossível ser verdade?</b></p>
+  </div>
+</section>
+
+<section id="objeto" data-nome="3 de 10 · O objeto">
+  <div class="palco">
+    <svg tabindex="0" role="application" aria-label="Objeto em três dimensões. Arraste ou use as setas para girar."></svg>
+    <div class="medidor" aria-hidden="true"><i id="barra-alinho"></i></div>
+    <p class="nota" id="alinho" aria-live="polite">Alinhamento 0%</p>
+    <div class="botoes"><button id="ver-lado">Ver de lado</button><button id="ir-ponto" class="forte">Ir ao ponto certo</button></div>
+  </div>
+  <div>
+    <p class="rot">3 · O objeto</p>
+    <h2>Dá. Basta construir.</h2>
+    <p>São três vigas retas que não se fecham no espaço. Vistas de um ponto exato, o vão some e a figura fecha. Arraste para girar e procure o ponto.</p>
+    <p><b>1 · Dor</b>, de quem vive o negócio. <b>2 · Engenharia</b>, a Véritas. <b>3 · Produto</b>, o que nasce dos dois.</p>
+    <p>A dor e a engenharia se tocam de verdade. O produto sai da engenharia e só encontra a dor quando visto do lugar certo. Achar esse lugar é o trabalho da Véritas.</p>
+    <p class="nota">Objetos assim existem: há uma escultura em East Perth, na Austrália.</p>
+  </div>
+</section>
+
+<section id="corte" data-nome="4 de 10 · O corte">
+  <div class="palco">
+    <svg role="img" aria-label="A ponta cortada da terceira viga, que some no ponto certo"></svg>
+    <label class="nota" for="giro-corte">Leve até o fim para chegar ao ponto certo</label>
+    <input id="giro-corte" type="range" min="0" max="100" value="0">
+  </div>
+  <div>
+    <p class="rot">4 · O corte</p>
+    <h2>A melhor engenharia some.</h2>
+    <p>Para o encaixe ficar exato, a ponta da terceira viga leva um único corte a 45°. A face cortada aparece em branco.</p>
+    <p>No ponto certo, o corte está na mesma direção do seu olhar. Ele vira uma linha sem largura.</p>
+    <p class="grande" id="visivel">100%</p><p class="nota">de face cortada à vista</p>
+  </div>
+</section>
+
+<section id="acento" class="claro" data-nome="5 de 10 · O acento">
+  <div class="palco"><svg role="img" aria-label="A peça cortada sai do símbolo e vira o acento"></svg>
+    <div class="botoes"><button id="ac-sair" class="forte">Ver a peça sair</button><button id="ac-nome">Com o nome</button><button id="ac-simbolo">Só o símbolo</button></div></div>
+  <div>
+    <p class="rot">5 · O acento</p>
+    <h2>O acento é a peça que saiu.</h2>
+    <p>A parte removida pelo corte, vista do mesmo ponto, é um traço inclinado a 60° com o topo chanfrado. É um acento agudo.</p>
+    <p>Existe uma peça só. Com o nome, ela fica no e. Sem o nome, volta para o símbolo.</p>
+    <p class="nota">A forma saiu da geometria do corte. Ninguém a desenhou.</p>
+  </div>
+</section>
+
+<section id="grade" data-nome="6 de 10 · A grade">
+  <div class="palco"><svg role="img" aria-label="O símbolo sobre a grade isométrica"></svg>
+    <div class="botoes"><button id="ver-cubos" aria-pressed="false">Mostrar os cubos</button></div></div>
+  <div>
+    <p class="rot">6 · A grade</p>
+    <h2>Doze cubos numa grade de 60°.</h2>
+    <p>Tudo nasce de uma grade isométrica. As três direções medem o mesmo, então dor, engenharia e produto têm o mesmo peso.</p>
+    <p>As quinas chanfradas são as quinas dos cubos. O símbolo não tem pontas finas, que somem em tamanho pequeno ou no bordado.</p>
+  </div>
+</section>
+
+<section id="setores" data-nome="7 de 10 · Os setores">
+  <div class="palco"><svg role="img" aria-label="Assinatura do setor escolhido"></svg>
+    <div class="botoes" id="lista-setores"></div></div>
+  <div>
+    <p class="rot">7 · Os setores</p>
+    <h2>Uma figura, seis setores.</h2>
+    <p>São 12 cubos e 6 setores. Cada setor acende 2 cubos vizinhos, na ordem em que vocês os listaram, no sentido do relógio. O símbolo diz de qual setor fala sem trocar a cor da marca.</p>
+    <p>Sem um trecho, o V não fecha. Os setores são uma estrutura só.</p>
+  </div>
+</section>
+
+<section id="cor" data-nome="8 de 10 · A cor">
+  <div class="palco">
+    <div class="espectro"><b></b></div>
+    <div class="linha nota"><span>380 nm</span><span>750 nm</span></div>
+    <div class="tons">
+      <div><i style="background:var(--lilas)"></i><p class="nota">#CBC3FF<br>face na luz</p></div>
+      <div><i style="background:var(--violeta)"></i><p class="nota">#8572FF<br>face de frente</p></div>
+      <div><i style="background:var(--ultra)"></i><p class="nota">#4B36E8<br>face na sombra</p></div>
+    </div>
+  </div>
+  <div>
+    <p class="rot">8 · A cor</p>
+    <h2>Violeta, a borda do visível.</h2>
+    <p>Violeta é a luz de menor comprimento de onda que o olho vê, entre 380 e 435 nanômetros. Abaixo disso vem o ultravioleta, que não se vê.</p>
+    <p>É a cor de quem trabalha no limite do que se enxerga. Os três tons são uma luz só batendo em três faces. A noite é o vão. A lua é o que ficou claro.</p>
+  </div>
+</section>
+
+<section id="letra" class="claro inteiro" data-nome="9 de 10 · A letra">
+  <div>
+    <p class="rot">9 · A letra</p>
+    <h2>As letras seguem a mesma grade do símbolo.</h2>
+  </div>
+  <div class="palco"><svg viewBox="-40 10 670 225" role="img" aria-label="A palavra Véritas com as linhas de construção"></svg>
+    <div class="botoes"><button id="ver-linhas" aria-pressed="true">Ver as linhas</button></div></div>
+  <p>O v tem os 60° do símbolo. As pontas livres são cortadas nas direções da grade. O ponto do i é um cubo visto pela quina. O acento é a sobra do corte.</p>
+</section>
+
+<section id="mundo" class="inteiro" data-nome="10 de 10 · No mundo">
+  <div>
+    <p class="rot">10 · No mundo</p>
+    <h2>A marca existe como objeto.</h2>
+    <p>No cartão, a frente mostra o que se vê do lugar certo. O verso mostra o que o objeto é. Na recepção, uma escultura: quem entra anda até o ponto marcado no chão e vê o V aparecer.</p>
+  </div>
+  <div class="mundo">
+    <div>
+      <div class="cartao" id="cartao" role="button" tabindex="0" aria-label="Virar o cartão">
+        <div class="g"><div class="face frente"><svg></svg></div><div class="face verso"><svg></svg></div></div>
+      </div>
+      <p class="nota" style="text-align:center;margin-top:10px">Cartão 9 × 5 cm. Toque para virar.</p>
+    </div>
+    <div>
+      <div class="tres" id="escultura"></div>
+      <p class="nota" style="margin-top:10px">A escultura vista do ponto certo, um passo ao lado e de lado.</p>
+    </div>
+  </div>
+</section>
+
+<section id="resumo" class="inteiro" data-nome="Resumo">
+  <div style="text-align:center"><p class="rot">Resumo</p><h2>Cada escolha, em uma linha.</h2></div>
+  <table>
+    <tr><td>Triângulo em V</td><td>O V de Véritas, fechado pelo produto.</td></tr>
+    <tr><td>Objeto que se constrói</td><td>Uma marca chamada Verdade não se apoia em truque.</td></tr>
+    <tr><td>Três vigas</td><td>Dor, engenharia e produto.</td></tr>
+    <tr><td>Corte de 45°</td><td>Faz o encaixe e some no ponto certo.</td></tr>
+    <tr><td>Acento</td><td>A peça que o corte retirou.</td></tr>
+    <tr><td>Uma peça só</td><td>Fica no nome ou no símbolo, nunca nos dois.</td></tr>
+    <tr><td>Doze cubos</td><td>Seis setores, dois cubos cada.</td></tr>
+    <tr><td>Grade de 60°</td><td>Três direções iguais. Nenhuma peça manda.</td></tr>
+    <tr><td>Violeta</td><td>A borda do que o olho vê.</td></tr>
+    <tr><td>Ponto do i</td><td>Um cubo visto pela quina.</td></tr>
+  </table>
+  <p class="grande" style="text-align:center">Engenharia do impossível.</p>
+  <p class="nota" style="text-align:center">Véritas Holding · versão 2 · dezembro de 2026</p>
+</section>
+
+<script>
+const D = /*DADOS*/null;
+const $ = s => document.querySelector(s);
+const menos = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const dot = (a, b) => a[0]*b[0] + a[1]*b[1] + a[2]*b[2];
+const cross = (a, b) => [a[1]*b[2]-a[2]*b[1], a[2]*b[0]-a[0]*b[2], a[0]*b[1]-a[1]*b[0]];
+const rot = (v, k, a) => { const c = Math.cos(a), s = Math.sin(a), x = cross(k, v), d = dot(k, v); return v.map((vi, i) => vi*c + x[i]*s + k[i]*d*(1-c)); };
+function camera(g, t) { let r = D.r0, u = D.u0, f = D.f0; r = rot(r, u, g); f = rot(f, u, g); u = rot(u, r, t); f = rot(f, r, t); return { r, u, f }; }
+function projetar(v, cam) { const q = [v[0]-D.centro[0], v[1]-D.centro[1], v[2]-D.centro[2]]; return [D.ox + dot(q, cam.r)*D.esc, D.oy - dot(q, cam.u)*D.esc]; }
+const caminho = pts => 'M' + pts.map(p => p[0].toFixed(2) + ' ' + p[1].toFixed(2)).join('L') + 'Z';
+const forma = (d, cor, traco = cor, w = .6) => `<path d="${d}" fill="${cor}" stroke="${traco}" stroke-width="${w}" stroke-linejoin="round"/>`;
+const peca = (cx, cy, u) => caminho(D.peca.map(([a, b]) => [cx + a*u, cy + b*u]));
+const x0 = -D.larg - 52;
+
+function cena(g, t, o = {}) {
+  const cam = camera(g, t), cores = o.cores || D.cores.neg;
+  let out = '';
+  for (const c of [...D.obj].sort((a, b) => dot(a.c, cam.f) - dot(b.c, cam.f))) {
+    for (const [n, tipo, vs] of c.f) {
+      if (dot(n, cam.f) <= 1e-6) continue;
+      const cor = tipo === 'corte' && o.corte ? o.corte : cores[tipo];
+      out += forma(caminho(vs.map(v => projetar(v, cam))), cor, o.arestas || cor, o.arestas ? 1 : .6);
+    }
+  }
+  return out;
+}
+function limites(g, t, folga = 8) {
+  const cam = camera(g, t);
+  const p = D.obj.flatMap(c => c.f.flatMap(f => f[2].map(v => projetar(v, cam))));
+  const xs = p.map(q => q[0]), ys = p.map(q => q[1]);
+  const a = Math.min(...xs) - folga, b = Math.min(...ys) - folga;
+  return `${a} ${b} ${Math.max(...xs) + folga - a} ${Math.max(...ys) + folga - b}`;
+}
+const marca = (cores, setor) => {
+  let out = ['x', 'y', 'z'].map(f => forma(D.faces[f], cores[f], cores[f], .5)).join('');
+  if (setor != null) out += ['x', 'y', 'z'].map(f => forma(D.setores[setor][f], D.cores.luz[f], D.cores.luz[f], .5)).join('');
+  return out;
+};
+
+const suave = k => k < .5 ? 4*k*k*k : 1 - Math.pow(-2*k + 2, 3)/2;
+function anima(ms, passo, fim) {
+  if (menos) { passo(1); if (fim) fim(); return () => {}; }
+  let ini = null, id;
+  const q = ts => { if (ini === null) ini = ts; const k = Math.min(1, (ts - ini)/ms); passo(k); if (k < 1) id = requestAnimationFrame(q); else if (fim) fim(); };
+  id = requestAnimationFrame(q);
+  return () => cancelAnimationFrame(id);
+}
+function voo(e, de, ate, u0, u1, alto = 90) {
+  const mx = (de[0] + ate[0])/2, my = Math.min(de[1], ate[1]) - alto;
+  const x = (1-e)**2*de[0] + 2*(1-e)*e*mx + e*e*ate[0], y = (1-e)**2*de[1] + 2*(1-e)*e*my + e*e*ate[1];
+  return [x, y, u0 + (u1 - u0)*e];
+}
+const aoEntrar = (sel, fn) => { const el = $(sel); let feito = false; new IntersectionObserver(([x]) => { if (x.isIntersecting && !feito) { feito = true; fn(); } }, { threshold: .45 }).observe(el); };
+
+/* abertura */
+const hero = $('#abertura svg');
+hero.setAttribute('viewBox', `${x0 - 110} -70 ${D.largNome - x0 + 190} 340`);
+hero.innerHTML = `<g transform="translate(${x0} 50)"></g><path fill="${D.cores.violeta}"></path><path fill="${D.cores.lua}" d="${D.nome}" opacity="0"></path>`;
+const [h3d, hpeca, hnome] = hero.children;
+let vez = 0;
+function abrir() {
+  const minha = ++vez;
+  hnome.setAttribute('opacity', 0); hpeca.setAttribute('d', '');
+  h3d.innerHTML = cena(D.lado[0], D.lado[1]);
+  const de = [x0 + D.casa[0], 50 + D.casa[1]];
+  anima(2600, k => { if (minha === vez) { const e = suave(k); h3d.innerHTML = k < 1 ? cena(D.lado[0]*(1-e), D.lado[1]*(1-e)) : marca(D.cores.neg); } }, () => setTimeout(() => {
+    if (minha !== vez) return;
+    anima(1100, k => { if (minha !== vez) return; const [x, y, u] = voo(suave(k), de, D.acentoEm, D.u, D.uAcento); hpeca.setAttribute('d', peca(x, y, u)); hnome.setAttribute('opacity', Math.min(1, k*1.4)); });
+  }, menos ? 0 : 450));
+}
+$('#repetir').onclick = abrir;
+document.querySelectorAll('[data-ir]').forEach(b => b.onclick = () => document.getElementById(b.dataset.ir).scrollIntoView());
+abrir();
+
+/* 1 o nome */
+const sn = $('#nome svg');
+sn.innerHTML = `<path fill="${D.cores.lua}" d="${D.nome}"></path><path fill="${D.cores.violeta}" d="${D.acento}" opacity="0"></path>`;
+function cairAcento() {
+  const p = sn.children[1], legenda = $('#nome-legenda');
+  p.setAttribute('opacity', 0); legenda.textContent = 'Sem o acento: uma entre muitas.';
+  setTimeout(() => anima(800, k => { const e = 1 - Math.pow(1-k, 3); p.setAttribute('opacity', Math.min(1, k*2)); p.setAttribute('transform', `translate(0 ${-70*(1-e)})`); },
+    () => legenda.textContent = 'Com o acento: a de vocês.'), menos ? 0 : 900);
+}
+$('#nome-repetir').onclick = cairAcento; aoEntrar('#nome', cairAcento);
+
+/* 2 a pergunta */
+const sp = $('#pergunta svg');
+sp.setAttribute('viewBox', `-20 -20 ${D.larg + 100} 190`);
+sp.innerHTML = `<path d="${D.linhas}" fill="none" stroke="${D.cores.noite}" stroke-width="1.2" stroke-linecap="round" stroke-dasharray="4 3.2"/>`
+  + `<text x="${D.larg + 42}" y="108" text-anchor="middle" font-family="Sora" font-weight="700" font-size="96" fill="${D.cores.ultra}">?</text>`;
+
+/* 3 o objeto */
+const so = $('#objeto svg');
+const raio = Math.max(...D.obj.flatMap(c => c.f.flatMap(f => f[2].map(v => Math.hypot(...v.map((x, i) => x - D.centro[i])))))) * D.esc;
+so.setAttribute('viewBox', `${D.ox - raio*1.1} ${D.oy - raio*.95} ${raio*2.2} ${raio*1.9}`);
+let giro = D.lado[0], tomba = D.lado[1], pega = null, para = () => {};
+const erro = () => Math.acos(Math.min(1, dot(camera(giro, tomba).f, D.f0)));
+function rotulos(cam) {
+  const meio = projetar(D.centro, cam);
+  // Letra com pelo menos 11 px na tela, também no celular.
+  const corpo = Math.max(12, 11 * so.viewBox.baseVal.width / (so.clientWidth || 600));
+  return [[2, '1 · Dor'], [6, '2 · Engenharia'], [10, '3 · Produto']].map(([q, nome]) => {
+    const p = projetar(D.obj[q].c, cam), dx = p[0] - meio[0], dy = p[1] - meio[1], n = Math.hypot(dx, dy) || 1;
+    const x = p[0] + dx/n*D.u*1.7, y = p[1] + dy/n*D.u*1.5;
+    return `<path d="M${p[0]} ${p[1]}L${x} ${y}" stroke="${D.cores.lua}" stroke-width="1" opacity=".6"/><circle cx="${p[0]}" cy="${p[1]}" r="3" fill="${D.cores.lua}"/>`
+      + `<text x="${x}" y="${y + (dy > 0 ? corpo + 2 : -6)}" text-anchor="${dx > 12 ? 'start' : dx < -12 ? 'end' : 'middle'}" font-family="Plex" font-size="${corpo}" fill="${D.cores.lua}">${nome}</text>`;
+  }).join('');
+}
+function desenhar() {
+  const cam = camera(giro, tomba), e = erro(), pct = Math.round(Math.max(0, 1 - e/1.2)*100);
+  so.innerHTML = cena(giro, tomba) + rotulos(cam);
+  $('#barra-alinho').style.width = pct + '%';
+  $('#alinho').textContent = e < .01 ? 'Alinhamento 100%. Fechou.' : `Alinhamento ${Math.min(pct, 99)}%`;
+}
+function irPara(g, t, ms = 900) { para(); const a = giro, b = tomba; para = anima(ms, k => { const e = suave(k); giro = a + (g - a)*e; tomba = b + (t - b)*e; desenhar(); }); }
+so.addEventListener('pointerdown', ev => { para(); pega = [ev.clientX, ev.clientY]; so.setPointerCapture(ev.pointerId); });
+so.addEventListener('pointermove', ev => { if (!pega) return; giro += (ev.clientX - pega[0])*.008; tomba = Math.max(-1.3, Math.min(1.3, tomba + (ev.clientY - pega[1])*.008)); pega = [ev.clientX, ev.clientY]; desenhar(); });
+const solta = () => { if (!pega) return; pega = null; if (erro() < .14) irPara(0, 0, 350); };
+so.addEventListener('pointerup', solta); so.addEventListener('pointercancel', solta);
+so.addEventListener('keydown', ev => {
+  const passo = { ArrowLeft: [-.08, 0], ArrowRight: [.08, 0], ArrowUp: [0, -.08], ArrowDown: [0, .08] }[ev.key];
+  if (!passo) return; ev.preventDefault(); para(); giro += passo[0]; tomba += passo[1]; if (erro() < .06) { giro = 0; tomba = 0; } desenhar();
+});
+$('#ver-lado').onclick = () => irPara(D.lado[0], D.lado[1]);
+$('#ir-ponto').onclick = () => irPara(0, 0, 1400);
+desenhar();
+
+/* 4 o corte */
+const sc = $('#corte svg'), controle = $('#giro-corte');
+const cheio = dot(D.corteN, camera(D.lado[0], D.lado[1]).f);
+function cortar() {
+  const k = 1 - controle.value/100, g = D.lado[0]*k, t = D.lado[1]*k, cam = camera(g, t), c = projetar(D.cubo12, cam);
+  sc.setAttribute('viewBox', `${c[0] - 3.9*D.u} ${c[1] - 2.7*D.u} ${7.4*D.u} ${6.2*D.u}`);
+  sc.innerHTML = cena(g, t, { corte: '#FFFFFF' });
+  $('#visivel').textContent = Math.round(Math.max(0, dot(D.corteN, cam.f))/cheio*100) + '%';
+}
+controle.addEventListener('input', cortar); cortar();
+
+/* 5 o acento */
+const sa = $('#acento svg');
+sa.setAttribute('viewBox', `${x0 - 30} -80 ${D.largNome - x0 + 50} 300`);
+sa.innerHTML = `<g transform="translate(${x0} 50)">${marca(D.cores.pos)}</g><path fill="none" stroke="${D.cores.noite}" stroke-width="2" stroke-dasharray="6 4" opacity="0" d="${peca(x0 + D.casa[0], 50 + D.casa[1], D.u)}"></path><path fill="${D.cores.noite}" d="${D.nome}"></path><path fill="${D.cores.ultra}"></path>`;
+const [, vao, palavra, solto] = sa.children;
+const casaA = [x0 + D.casa[0], 50 + D.casa[1], D.u], altoA = [x0 + D.alto[0], 50 + D.alto[1], D.u], noE = [D.acentoEm[0], D.acentoEm[1], D.uAcento];
+let onde = noE.slice(), pararA = () => {};
+const colocar = p => { onde = p.slice(); solto.setAttribute('d', peca(...p)); };
+function mover(alvo, ms, fim) { pararA(); const de = onde.slice(); pararA = anima(ms, k => { const e = suave(k); colocar(voo(e, de, alvo, de[2], alvo[2], 60)); }, fim); }
+const nomeVisivel = v => { palavra.style.transition = 'opacity .5s'; palavra.style.opacity = v; };
+function sair() { nomeVisivel(.14); vao.setAttribute('opacity', 1); pararA(); colocar(casaA); setTimeout(() => mover(altoA, 900, () => setTimeout(() => { nomeVisivel(1); mover(noE, 1100); }, menos ? 0 : 900)), menos ? 0 : 700); }
+colocar(noE);
+const quadroTodo = [x0 - 30, -80, D.largNome - x0 + 50, 300], quadroSimbolo = [x0 - 60, -20, D.larg + 120, 240];
+let quadroAtual = quadroTodo, pararQ = () => {};
+function enquadrar(alvo) { pararQ(); const de = quadroAtual; pararQ = anima(700, k => { const e = suave(k); quadroAtual = de.map((v, i) => v + (alvo[i] - v)*e); sa.setAttribute('viewBox', quadroAtual.join(' ')); }); }
+$('#ac-sair').onclick = () => { enquadrar(quadroTodo); sair(); };
+$('#ac-nome').onclick = () => { enquadrar(quadroTodo); nomeVisivel(1); vao.setAttribute('opacity', 0); mover(noE, 900); };
+$('#ac-simbolo').onclick = () => { enquadrar(quadroSimbolo); nomeVisivel(0); vao.setAttribute('opacity', 0); mover(altoA, 900); };
+aoEntrar('#acento', sair);
+
+/* 6 a grade */
+const sg = $('#grade svg');
+sg.setAttribute('viewBox', `-30 -30 ${D.larg + 60} 210`);
+function malha() {
+  const h = D.u*Math.sqrt(3)/2, [ax, ay] = D.v0, k = 1/Math.sqrt(3); let d = '';
+  for (let i = -8; i <= 10; i++) { const y = ay + i*h; if (y > -30 && y < 180) d += `M-30 ${y}H${D.larg + 30}`; }
+  for (let i = -16; i <= 16; i++) for (const s of [1, -1]) { const y0 = -30, x = ax + i*D.u + s*(y0 - ay)*k; d += `M${x} ${y0}l${s*210*k} 210`; }
+  return `<path fill="none" stroke="#2C2856" stroke-width=".8" d="${d}"/>`;
+}
+let cubos = false;
+function grade() {
+  const numeros = D.rotulos.map(([x, y], i) => `<circle cx="${x}" cy="${y}" r="8" fill="${D.cores.noite}"/><text x="${x}" y="${y + 3}" text-anchor="middle" font-family="Plex" font-size="9" fill="${D.cores.lua}">${i + 1}</text>`).join('');
+  sg.innerHTML = malha() + (cubos ? cena(0, 0, { arestas: D.cores.noite }) + numeros : marca(D.cores.neg));
+}
+$('#ver-cubos').onclick = ev => { cubos = !cubos; ev.currentTarget.setAttribute('aria-pressed', cubos); ev.currentTarget.textContent = cubos ? 'Esconder os cubos' : 'Mostrar os cubos'; grade(); };
+grade();
+
+/* 7 os setores */
+const ss = $('#setores svg'), lista = $('#lista-setores');
+ss.setAttribute('viewBox', `${x0 - 16} 20 ${D.largNome - x0 + 32} 260`);
+function setor(nome, n) {
+  ss.innerHTML = `<g transform="translate(${x0} 50)">${marca(D.cores.neg, n)}</g><path fill="${D.cores.lua}" d="${D.nome}"/><path fill="${D.cores.violeta}" d="${D.acento}"/>`
+    + `<text x="${D.largNome}" y="258" text-anchor="end" font-family="Sora" font-weight="600" font-size="30" letter-spacing="12" fill="${D.cores.violeta}">${nome.toUpperCase()}</text>`;
+  [...lista.children].forEach(b => b.setAttribute('aria-pressed', b.textContent === nome));
+}
+D.nomesSetor.forEach(([nome, n]) => { const b = document.createElement('button'); b.textContent = nome; b.onclick = () => setor(nome, n); lista.appendChild(b); });
+setor(...D.nomesSetor[0]);
+
+/* 9 a letra */
+const sl = $('#letra svg');
+sl.innerHTML = `<path fill="none" stroke="${D.cores.violeta}" stroke-width="1" d="${D.guias}"></path><path fill="${D.cores.noite}" d="${D.nome}"></path><path fill="${D.cores.ultra}" d="${D.acento}"></path>`;
+$('#ver-linhas').onclick = ev => { const v = ev.currentTarget.getAttribute('aria-pressed') !== 'true'; ev.currentTarget.setAttribute('aria-pressed', v); sl.firstChild.style.display = v ? '' : 'none'; };
+
+/* 10 no mundo */
+const [frente, verso] = document.querySelectorAll('#cartao svg');
+// Sem o nome na frente do cartão, a peça fica com o símbolo.
+frente.setAttribute('viewBox', `-40 -76 ${D.larg + 80} 240`); frente.innerHTML = marca(D.cores.neg) + `<path fill="${D.cores.violeta}" d="${peca(D.alto[0], D.alto[1], D.u)}"/>`;
+verso.setAttribute('viewBox', limites(D.lado[0], D.lado[1], 30)); verso.innerHTML = cena(D.lado[0], D.lado[1], { cores: D.cores.pos });
+const cartao = $('#cartao'), virar = () => cartao.classList.toggle('virado');
+cartao.onclick = virar; cartao.onkeydown = ev => { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); virar(); } };
+$('#escultura').innerHTML = [0, .45, 1].map(k => `<div class="palco"><svg viewBox="${limites(D.lado[0]*k, D.lado[1]*k)}">${k ? cena(D.lado[0]*k, D.lado[1]*k) : marca(D.cores.neg)}</svg></div>`).join('');
+
+/* capítulo atual */
+const obs = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) $('#conta').textContent = e.target.dataset.nome; }), { rootMargin: '-45% 0px -45% 0px' });
+document.querySelectorAll('section').forEach(s => obs.observe(s));
+</script>
+</body>
+</html>

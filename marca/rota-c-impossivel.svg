@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- BRIEF: Rota C "Impossível". Triângulo de Penrose virado em V. Noite #0B0A14, lua #F4F3FB, violetas #4B36E8 #8572FF #CBC3FF. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-260 0 860 300">
+<rect id="fundo" x="-260" y="0" width="860" height="300" fill="#0B0A14"/>
+<g id="simbolo" transform="translate(-190.7 87.4)"><path fill="#4B36E8" stroke="#4B36E8" stroke-width=".6" stroke-linejoin="round" d="M72.9 126.2L12.1 21L36.4 21L72.9 84.1L133.6-21L145.7 0Z"/><path fill="#CBC3FF" stroke="#CBC3FF" stroke-width=".6" stroke-linejoin="round" d="M-24.3 0L48.6 126.2L72.9 126.2L12.1 21L85 21L97.1 0Z"/><path fill="#8572FF" stroke="#8572FF" stroke-width=".6" stroke-linejoin="round" d="M-24.3 0L-12.1-21L133.6-21L72.9 84.1L60.7 63.1L97.1 0Z"/></g>
+<g id="nome" fill="none" stroke="#F4F3FB" stroke-width="16" stroke-linecap="butt" stroke-linejoin="miter"><path fill="#F4F3FB" stroke="none" d="M0 100H20L41 173L62 100H82L51 200H31Z"/><path d="M101 150H179A39 41 0 1 0 167.6 179"/><path d="M211 100V200"/><path d="M211 147A38 38 0 0 1 249 109H258"/><path d="M277 100V200"/><path d="M316 76V175A16 16 0 0 0 332 191H344"/><path d="M298 109H342"/><path d="M439 150A39 41 0 1 0 361 150A39 41 0 1 0 439 150"/><path d="M439 100V200"/><path d="M520 117C514 111 506 109 497 109C482 109 473 117 473 128C473 140 484 145 498 148C513 151 522 157 522 170C522 183 511 191 496 191C485 191 476 188 470 181"/><path fill="#F4F3FB" stroke="none" d="M269 62h16v16h-16z"/><path id="acento" fill="#8572FF" stroke="none" d="M127 86L149 50H175L145 86Z"/></g>
+<text id="descritor" x="531" y="258" text-anchor="end" font-family="Helvetica Neue, Arial, sans-serif" font-size="30" letter-spacing="12" fill="#F4F3FB">HOLDING</text>
+</svg>

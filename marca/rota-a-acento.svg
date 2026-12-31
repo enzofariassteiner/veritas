@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- BRIEF: Rota A "Acento". O acento é a caneta que reescreve a verdade técnica. Tinta #111114, papel #F5F2EA, vermelho #E0241B. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-60 0 660 300">
+<rect id="fundo" x="-60" y="0" width="660" height="300" fill="#F5F2EA"/>
+<g id="nome" fill="none" stroke="#111114" stroke-width="18" stroke-linecap="butt" stroke-linejoin="miter"><path fill="#111114" stroke="none" d="M0 100H20L41 173L62 100H82L51 200H31Z"/><path d="M101 150H179A39 41 0 1 0 167.6 179"/><path d="M211 100V200"/><path d="M211 147A38 38 0 0 1 249 109H258"/><path d="M277 100V200"/><path d="M316 76V175A16 16 0 0 0 332 191H344"/><path d="M298 109H342"/><path d="M439 150A39 41 0 1 0 361 150A39 41 0 1 0 439 150"/><path d="M439 100V200"/><path d="M520 117C514 111 506 109 497 109C482 109 473 117 473 128C473 140 484 145 498 148C513 151 522 157 522 170C522 183 511 191 496 191C485 191 476 188 470 181"/><path fill="#111114" stroke="none" d="M268 62h18v18h-18z"/><path id="acento" fill="#E0241B" stroke="none" d="M127 86L149 50H175L145 86Z"/></g>
+<text id="descritor" x="531" y="258" text-anchor="end" font-family="Helvetica Neue, Arial, sans-serif" font-size="30" letter-spacing="12" fill="#111114">HOLDING</text>
+</svg>
